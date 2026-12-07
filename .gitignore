@@ -3,6 +3,7 @@ dist/
 
 # generated types
 .astro/
+.claude/
 
 # dependencies
 node_modules/
@@ -25,3 +26,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# scratch/test images
+img-test/
