@@ -6,7 +6,8 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://prasetya.dev",
+  site: "https://prasetyadanar.github.io",
+  base: "/prasetya-portofolio/",
   integrations: [tailwind(), react()],
   vite: {
     resolve: {
