@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:msr120295.github.io)",
+      "Bash(python -c \"import pypdf; print\\(pypdf.__version__\\)\")",
+      "Bash(python -c \"import fitz; print\\('fitz ok'\\)\")",
+      "Bash(python -m pip install --break-system-packages --user pypdf)",
+      "Bash(pnpm astro *)",
+      "Bash(sed -i 's/bg-\\\\[#1414149c\\\\]/bg-[var\\(--component-bg\\)]/g' src/components/projects.astro)",
+      "Bash(sed -i 's/\\\\[\"#5e4491\", \"#A476FF\", \"#241a38\"\\\\]/[\"#0f3d33\", \"#10B981\", \"#0b2030\"]/' src/React/LetterGlitch.tsx)",
+      "Bash(grep -rn '\\\\${baseUrl}/' src)",
+      "Bash(sed -i 's#`${baseUrl}/svg/${tech.icon}.svg`#`${baseUrl}svg/${tech.icon}.svg`#' src/components/logoWall.astro)",
+      "Bash(sed -i 's#`${baseUrl}/favicon.png`#`${baseUrl}favicon.png`#; s#`${baseUrl}/fonts/montserrat-latin-wght-normal.woff2`#`${baseUrl}fonts/montserrat-latin-wght-normal.woff2`#' src/layouts/Layout.astro)",
+      "Bash(python -)",
+      "Bash(node -e \"console.log\\(require\\('./package.json'\\).scripts\\)\")"
+    ]
+  }
+}

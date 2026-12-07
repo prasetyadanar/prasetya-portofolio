@@ -1,0 +1,197 @@
+---
+interface Project {
+  title: string;
+  client: string;
+  date: string;
+  type: "Real project" | "Proof of concept" | "RnD";
+  desc: string;
+  tags: string[];
+  repo?: string;
+}
+
+const projects: Project[] = [
+  {
+    title: "Interactive Generative UI AI Assistant",
+    type: "RnD",
+    client: "PT Tabel Data Informatika",
+    date: "Oct 2026 — Nov 2026",
+    desc: "Multi-step LangGraph agent workflows synced in real time to a CopilotKit React runtime for live data visualization.",
+    tags: ["LangGraph", "CopilotKit", "React", "LLM"],
+  },
+  {
+    title: "Agentic RAG for Legal Documents",
+    type: "RnD",
+    client: "PT Tabel Data Informatika",
+    date: "Oct 2026 — Nov 2026",
+    desc: "Multi-step agentic workflow covering query condensation, retrieval, relevance grading, and iterative answer refinement.",
+    tags: ["LangGraph", "RAG", "FAISS", "LLM"],
+  },
+  {
+    title: "Nutanix Infrastructure Multi-Agent Q&A",
+    type: "Proof of concept",
+    client: "PT Tabel Data Informatika",
+    date: "Oct 2026 — Nov 2026",
+    repo: "https://github.com/prasetyadanar/Assistant-nx-CrewAI",
+    desc: "Containerized multi-agent Q&A retrieving real-time infrastructure insights from Nutanix Prism Central, deployed on NKP.",
+    tags: ["CrewAI", "MCP", "Docker", "Kubernetes"],
+  },
+  {
+    title: "GraphRAG for Indonesian Legislation",
+    type: "RnD",
+    client: "PT Tabel Data Informatika",
+    date: "Oct 2026",
+    repo: "https://github.com/prasetyadanar/Indonesian-Legal-GraphRAG-Neo4j-",
+    desc: "Neo4j-based GraphRAG chatbot with ontology model and hybrid retrieval for multi-hop question answering.",
+    tags: ["Neo4j", "GraphRAG"],
+  },
+  {
+    title: "Document Extraction Automation",
+    type: "RnD",
+    client: "PT Tabel Data Informatika",
+    date: "Aug 2026 — Sep 2026",
+    desc: "Kestra workflow parsing PDF, image, Excel, and Word files with OCR, ingesting structured output into a database.",
+    tags: ["Kestra", "OCR", "RustFS", "S3"],
+  },
+  {
+    title: "Email AI Assistant",
+    type: "RnD",
+    client: "PT Tabel Data Informatika",
+    date: "Jul 2026 — Aug 2026",
+    desc: "AI email assistant generating summaries and routing messages to destinations defined in a spreadsheet mapping.",
+    tags: ["LLM", "OpenClaw", "Automation"],
+  },
+  {
+    title: "Financial Analysis Generator",
+    type: "Real project",
+    client: "BPBUMD",
+    date: "Mar 2026 — May 2026",
+    desc: "Automated pipeline using LangChain to generate executive insights from accounting metrics and populate database records.",
+    tags: ["LangChain", "Python", "PostgreSQL"],
+  },
+  {
+    title: "AI Log Analysis (RCA)",
+    type: "RnD",
+    client: "PT Tabel Data Informatika",
+    date: "Mar 2026 — May 2026",
+    desc: "AI-powered application log analysis pipeline to automate root cause analysis.",
+    tags: ["LLM", "Log Analysis", "Python"],
+  },
+  {
+    title: "E2E Machine Learning Pipeline",
+    type: "RnD",
+    client: "PT Tabel Data Informatika",
+    date: "Feb 2026 — Mar 2026",
+    desc: "End-to-end ML workflow with MLflow for experiment tracking and artifact versioning, CI/CD via GitHub Actions.",
+    tags: ["MLflow", "GitHub Actions", "Python"],
+  },
+  {
+    title: "RAG Chatbot Peruri",
+    type: "Real project",
+    client: "Peruri",
+    date: "Jun 2025 — Dec 2025",
+    desc: "Retrieval-Augmented Generation chatbot over 50+ legal documents with hybrid semantic + BM25 search.",
+    tags: ["LangChain", "Milvus", "BM25", "RAG"],
+  },
+  {
+    title: "Anomaly Detection",
+    type: "Proof of concept",
+    client: "PT Tabel Data Informatika",
+    date: "Nov 2025 — Dec 2025",
+    desc: "Anomaly detection system using Isolation Forest for financial analytics.",
+    tags: ["Isolation Forest", "Python", "Machine Learning"],
+  },
+  {
+    title: "Financial Monitoring Dashboard",
+    type: "Real project",
+    client: "Inspektorat",
+    date: "Jul 2025 — Nov 2025",
+    desc: "Financial monitoring dashboard in Apache Superset with 36 charts tailored to stakeholder KPIs.",
+    tags: ["Apache Superset", "SQL", "BI"],
+  },
+  {
+    title: "Text-to-SQL Chatbot",
+    type: "RnD",
+    client: "PT Tabel Data Informatika",
+    date: "Jul 2025 — Nov 2025",
+    desc: "Natural language querying across 10+ relational database schemas using the DefogLlama model.",
+    tags: ["Text-to-SQL", "DefogLlama", "SQL"],
+  },
+  {
+    title: "Asset & Condition Monitoring Dashboard",
+    type: "Real project",
+    client: "Istana Negara",
+    date: "Nov 2024 — Dec 2024",
+    desc: "Dashboard in Apache Superset covering vehicle readiness, maintenance status, and animal health metrics.",
+    tags: ["Apache Superset", "SQL", "BI"],
+  },
+];
+
+---
+
+<section
+  id="projects"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">My work</h2>
+    <h3 class="text-4xl md:text-5xl font-medium mb-8">Projects</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {
+        projects.map((project) => (
+          <article class="flex flex-col gap-3 p-6 rounded-2xl bg-[var(--component-bg)] border border-[var(--white-icon-tr)] hover:border-[var(--sec)]/40 transition-colors duration-300">
+            <div class="flex items-start justify-between gap-3 text-sm text-[var(--white-icon)]">
+              <span class="truncate">{project.client}</span>
+              <span class="shrink-0">{project.date}</span>
+            </div>
+            <span class="self-start px-2.5 py-0.5 text-xs rounded-full border border-[var(--sec)]/40 text-[var(--sec)] bg-[var(--sec)]/10">
+              {project.type}
+            </span>
+            <div class="flex items-center justify-between gap-3">
+              <h4 class="text-xl font-semibold">{project.title}</h4>
+              {
+                project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} repository`}
+                    class="shrink-0 p-2 rounded-lg border border-[var(--white-icon-tr)] text-[var(--white-icon)] hover:text-white hover:bg-[var(--white-icon-tr)] transition duration-300"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="size-5"
+                    >
+                      <path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z" />
+                    </svg>
+                  </a>
+                )
+              }
+            </div>
+            <p class="text-sm leading-relaxed text-[var(--white-icon)]">
+              {project.desc}
+            </p>
+            <div class="flex flex-wrap gap-2 mt-auto pt-2">
+              {project.tags.map((tag) => (
+                <span class="px-2.5 py-0.5 text-xs rounded-md bg-[var(--white-icon-tr)] text-[var(--white-icon)]">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <a
+      target="_blank"
+      href="https://www.linkedin.com/in/prasetya-danarputra-139450243"
+      class="w-full flex items-center justify-center gap-2 mt-9 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-full bg-[var(--component-bg)] hover:bg-[var(--white-icon-tr)] hover:scale-105"
+    >
+      <span class="md:text-lg text-md">More on</span>
+      <span class="md:text-lg text-md font-medium">LinkedIn</span>
+    </a>
+  </div>
+</section>

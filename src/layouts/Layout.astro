@@ -1,0 +1,135 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const siteUrl = "https://prasetya.dev/";
+const baseUrl = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title} | Portfolio</title>
+    <meta
+      name="description"
+      content="Prasetya Danarputra - AI Engineer building end-to-end LLM applications and scalable data infrastructure."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href={`${baseUrl}favicon.png`} />
+    <link rel="canonical" href={siteUrl} />
+
+    <link
+      rel="preload"
+      href={`${baseUrl}fonts/montserrat-latin-wght-normal.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+
+    <meta
+      property="og:title"
+      content="Prasetya Danarputra | AI Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Portfolio of Prasetya Danarputra, AI Engineer specializing in LLM orchestration and data infrastructure."
+    />
+    <meta
+      property="og:image"
+      content={`${siteUrl}og.image.png`}
+    />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:site_name"
+      content="Prasetya Danarputra Portfolio"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Prasetya Danarputra",
+        "alternateName": "Prasetya Danar",
+        "url": "https://prasetya.dev/",
+        "image": "https://prasetya.dev/og.image.png",
+        "sameAs": [
+          "https://www.linkedin.com/in/prasetya-danarputra-139450243",
+          "https://github.com/prasetyadanar"
+        ],
+        "jobTitle": "AI Engineer",
+        "description": "AI Engineer building end-to-end LLM applications and data infrastructure."
+      }
+    </script>
+  </head>
+  <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: "Montserrat Variable";
+    src: url("/fonts/montserrat-latin-wght-normal.woff2")
+      format("woff2-variations");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --background: #0b0f17;
+    --sec: #10b981;
+    --sec-2: #38bdf8;
+    --component-bg: #121926;
+    --white: #f1f5f9;
+    --white-icon: #94a3b8;
+    --white-icon-tr: #1f293733;
+  }
+
+  * {
+    font-family:
+      "Montserrat Variable",
+      -apple-system,
+      system-ui,
+      sans-serif;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  *::selection {
+    background-color: var(--sec);
+    color: var(--background);
+  }
+
+  /* Scrollbar styles */
+
+  ::-webkit-scrollbar {
+    width: 15px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--container);
+    border-radius: 30px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--background);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--pink);
+  }
+
+  /* Scrollbar styles for Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) var(--container);
+  }
+</style>

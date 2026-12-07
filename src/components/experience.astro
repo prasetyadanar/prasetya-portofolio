@@ -1,0 +1,77 @@
+---
+interface Job {
+  company: string;
+  role: string;
+  location: string;
+  period: string;
+  points: string[];
+}
+
+const jobs: Job[] = [
+  {
+    company: "PT. Tabel Data Informatika",
+    role: "Data Scientist — AI Research & Prototyping",
+    location: "Bandung, Hybrid",
+    period: "Jul 2024 — Present",
+    points: [
+      "Built an interactive AI assistant with Generative UI, syncing multi-step LangGraph agent workflows to a CopilotKit React runtime.",
+      "Engineered a containerized multi-agent Q&A system (CrewAI + MCP) querying Nutanix Prism Central, deployed on NKP.",
+      "Architected a hybrid-search (semantic + BM25) RAG chatbot in LangChain + Milvus indexing 50+ legal documents.",
+      "Built an OCR document pipeline (Kestra, RustFS) extracting structured financial fields from bank statements and receipts.",
+      "Designed a financial monitoring dashboard in Apache Superset with 36 charts for stakeholder KPIs.",
+    ],
+  },
+  {
+    company: "RevoU Tech Academy",
+    role: "Data Analytics & Software Development with AI",
+    location: "Online",
+    period: "Feb 2024 — Jun 2024",
+    points: [
+      "Processed and cleaned complex datasets in MS Excel and analyzed large-scale data in BigQuery (SQL).",
+      "Built interactive dashboards in Looker Studio and a custom web platform using Chart.js.",
+    ],
+  },
+  {
+    company: "Telkom University",
+    role: "D4 Digital Creative Multimedia",
+    location: "Bandung",
+    period: "2021 — 2025",
+    points: ["Applied Bachelor, GPA 3.77."],
+  },
+];
+---
+
+<section
+  id="experience"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Where I've been</h2>
+    <h3 class="text-4xl md:text-5xl font-medium mb-8">Experience</h3>
+
+    <div class="space-y-5">
+      {
+        jobs.map((job) => (
+          <article class="p-6 rounded-2xl bg-[var(--component-bg)] border border-[var(--white-icon-tr)]">
+            <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-1">
+              <h4 class="text-xl font-semibold">{job.company}</h4>
+              <span class="text-sm text-[var(--white-icon)]">{job.period}</span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-4">
+              <span class="text-[var(--sec)] font-medium">{job.role}</span>
+              <span class="text-sm text-[var(--white-icon)]">· {job.location}</span>
+            </div>
+            <ul class="space-y-2 text-sm text-[var(--white-icon)]">
+              {job.points.map((p) => (
+                <li class="flex gap-2">
+                  <span class="text-[var(--sec)] shrink-0">•</span>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
